@@ -1,0 +1,4 @@
+include(GoogleTest)
+add_executable(lob_tests price_test.cpp)
+target_link_libraries(lob_tests PRIVATE lob lob_options GTest::gtest_main)
+gtest_discover_tests(lob_tests)

@@ -1,0 +1,47 @@
+cmake_minimum_required(VERSION 3.25)
+project(lob_engine LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)            # -std=c++20, not gnu++20
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)    # lets clangd understand the project
+
+option(LOB_SANITIZE "Build with ASan and UBSan" OFF)
+option(LOB_BUILD_BENCH "Build benchmarks" ON)
+option(LOB_NATIVE "Tune for this machine's CPU" OFF)
+
+include(FetchContent)
+set(INSTALL_GTEST OFF)
+FetchContent_Declare(googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.15.2 GIT_SHALLOW TRUE SYSTEM)
+FetchContent_MakeAvailable(googletest)
+
+# Settings carried by targets, not set globally, so they never leak
+# into GoogleTest or Google Benchmark.
+add_library(lob_options INTERFACE)
+target_compile_options(lob_options INTERFACE
+  -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion
+  -Wnon-virtual-dtor -Wold-style-cast -Werror)
+if(LOB_SANITIZE)
+  target_compile_options(lob_options INTERFACE
+    -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+  target_link_options(lob_options INTERFACE -fsanitize=address,undefined)
+endif()
+if(LOB_NATIVE)
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+    target_compile_options(lob_options INTERFACE -mcpu=native)
+  else()
+    target_compile_options(lob_options INTERFACE -march=native)
+  endif()
+endif()
+
+add_library(lob src/price.cpp)
+target_include_directories(lob PUBLIC include)
+target_link_libraries(lob PRIVATE lob_options)
+
+enable_testing()
+add_subdirectory(tests)
+if(LOB_BUILD_BENCH)
+  add_subdirectory(bench)
+endif()

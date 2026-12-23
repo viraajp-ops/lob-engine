@@ -1,0 +1,5 @@
+build/
+.cache/
+*.itch
+*.gz
+perf.data*
