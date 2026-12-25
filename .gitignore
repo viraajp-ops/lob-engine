@@ -3,3 +3,4 @@ build/
 *.itch
 *.gz
 perf.data*
+compile_commands.json
