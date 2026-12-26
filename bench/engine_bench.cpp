@@ -187,5 +187,5 @@ int main() {
     for (const Op& op : ops) cancels += op.is_cancel ? 1 : 0;
     std::printf("flow: %zu operations, %.1f%% cancels\n", ops.size(),
                 100.0 * static_cast<double>(cancels) / static_cast<double>(ops.size()));
-    run<lob::MatchingEngine>("baseline: std::map + std::list + std::unordered_map", ops);
+    run<lob::MatchingEngine>("matching engine", ops);
 }

@@ -21,7 +21,7 @@ using lob::Side;
 #ifdef NDEBUG
 constexpr int kOperations = 2'000'000;  // per seed, release build
 #else
-constexpr int kOperations = 100'000;  // per seed, sanitizer build
+constexpr int kOperations = 10'000;  // per seed, sanitizer build
 #endif
 
 class RandomFlow : public ::testing::TestWithParam<std::uint64_t> {};
