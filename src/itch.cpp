@@ -125,11 +125,6 @@ void BookBuilder::replace(OrderId old_id, OrderId new_id, std::uint64_t price, Q
     }
     remove(old_id);
     add(new_id, side, price, qty);
-
-    // (void)new_id;  // delete these four lines
-    // (void)price;
-    // (void)qty;
-    // (void)side;
 }
 
 }  // namespace lob::itch

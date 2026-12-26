@@ -16,3 +16,31 @@ Apple Silicon Mac, OrbStack Linux VM, GCC 13.3, -O3 -mcpu=native, single thread.
 | Open-addressing id map | 35.97 M ops/s | 27.8 | 27.3 | 37.8 | 114.6 |
 
 Other: parse_price("101.25") takes 8.53 ns (median of 10 repetitions).
+
+## Nasdaq ITCH 5.0 replay
+
+AAPL, 30 December 2019, from the full-day Nasdaq TotalView-ITCH file.
+
+| Measure | Value |
+|---|---|
+| Messages in file | 268,744,780 |
+| AAPL messages | 1,519,865 |
+| Book changes applied | 1,609,099 |
+| Failed or malformed updates | 0 |
+| Bid >= ask during market hours | 0 |
+| Orders left at end of day | 0 |
+| In-memory replay, median of 11 rounds | 29.1 ns per message (28.5 to 55.8) |
+
+## Nasdaq ITCH 5.0 replay
+
+AAPL, 30 December 2019, from the full-day Nasdaq TotalView-ITCH file.
+
+| Measure | Value |
+|---|---|
+| Messages in file | 268,744,780 |
+| AAPL messages | 1,519,865 |
+| Book changes applied | 1,609,099 |
+| Failed or malformed updates | 0 |
+| Bid >= ask during market hours | 0 |
+| Orders left at end of day | 0 |
+| In-memory replay, median of 11 rounds | 29.1 ns per message (28.5 to 55.8) |
