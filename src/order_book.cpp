@@ -71,7 +71,7 @@ bool OrderBook::add(const Order& order) {
     const std::size_t s = slot(order.price);
     const NodeIndex index = allocate(order);
     link_at_back(side_ladder.levels[s], index);
-    index_[order.id] = index;
+    index_.insert(order.id, index);
 
     const bool better = order.side == Side::Buy ? s > side_ladder.best : s < side_ladder.best;
     if (side_ladder.orders == 0 || better) side_ladder.best = s;
@@ -80,10 +80,9 @@ bool OrderBook::add(const Order& order) {
 }
 
 bool OrderBook::cancel(OrderId id) {
-    const auto found = index_.find(id);
-    if (found == index_.end()) return false;
+    const NodeIndex index = index_.find(id);
+    if (index == IdMap::kNotFound) return false;
 
-    const NodeIndex index = found->second;
     const Order& order = pool_[index].order;
     Ladder& side_ladder = ladder(order.side);
     const std::size_t s = slot(order.price);
@@ -95,14 +94,14 @@ bool OrderBook::cancel(OrderId id) {
         find_next_best(side_ladder, order.side);
     }
     release(index);
-    index_.erase(found);
+    index_.erase(id);
     return true;
 }
 
 bool OrderBook::reduce(OrderId id, Quantity qty) {
-    const auto found = index_.find(id);
-    if (found == index_.end()) return false;
-    Order& order = pool_[found->second].order;
+    const NodeIndex index = index_.find(id);
+    if (index == IdMap::kNotFound) return false;
+    Order& order = pool_[index].order;
     if (qty == 0 || qty > order.qty) return false;
     if (qty == order.qty) return cancel(id);
     order.qty -= qty;
@@ -113,7 +112,7 @@ bool OrderBook::reduce(OrderId id, Quantity qty) {
 
 bool OrderBook::in_range(Price price) const { return price >= min_price_ && price <= max_price_; }
 
-bool OrderBook::contains(OrderId id) const { return index_.contains(id); }
+bool OrderBook::contains(OrderId id) const { return index_.find(id) != IdMap::kNotFound; }
 
 std::size_t OrderBook::size() const { return index_.size(); }
 

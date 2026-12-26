@@ -3,9 +3,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
-#include <unordered_map>
 #include <vector>
 
+#include "lob/id_map.hpp"
 #include "lob/price.hpp"
 
 namespace lob {
@@ -80,7 +80,7 @@ private:
     Price max_price_;
     Ladder bids_;
     Ladder asks_;
-    std::unordered_map<OrderId, NodeIndex> index_;
+    IdMap index_;
     std::vector<Node> pool_;       // every order lives here, side by side
     NodeIndex free_head_ = kNone;  // released slots, chained through Node::next
 };
