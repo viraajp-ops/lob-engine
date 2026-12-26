@@ -35,6 +35,7 @@ public:
 
     [[nodiscard]] bool in_range(Price price) const;
     [[nodiscard]] bool contains(OrderId id) const;
+    [[nodiscard]] const Order* find(OrderId id) const;  // nullptr: unknown id
     [[nodiscard]] std::size_t size() const;
     [[nodiscard]] std::optional<Price> best_bid() const;
     [[nodiscard]] std::optional<Price> best_ask() const;

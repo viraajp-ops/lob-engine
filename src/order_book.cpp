@@ -114,6 +114,11 @@ bool OrderBook::in_range(Price price) const { return price >= min_price_ && pric
 
 bool OrderBook::contains(OrderId id) const { return index_.find(id) != IdMap::kNotFound; }
 
+const Order* OrderBook::find(OrderId id) const {
+    const NodeIndex index = index_.find(id);
+    return index == IdMap::kNotFound ? nullptr : &pool_[index].order;
+}
+
 std::size_t OrderBook::size() const { return index_.size(); }
 
 std::optional<Price> OrderBook::best_bid() const {
