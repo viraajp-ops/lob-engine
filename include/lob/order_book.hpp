@@ -2,8 +2,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <functional>
-#include <map>
 #include <optional>
 #include <unordered_map>
 #include <vector>
@@ -26,14 +24,16 @@ struct Order {
 
 class OrderBook {
 public:
-    OrderBook() = default;
-    OrderBook(const OrderBook&) = delete;  // index_ would point into the old book
+    // Only prices from min_price to max_price (inclusive) can rest in the book.
+    explicit OrderBook(Price min_price = 0, Price max_price = 20'000);
+    OrderBook(const OrderBook&) = delete;
     OrderBook& operator=(const OrderBook&) = delete;
 
-    bool add(const Order& order);           // false: duplicate id or qty == 0
+    bool add(const Order& order);           // false: duplicate id, qty == 0 or price out of range
     bool cancel(OrderId id);                // false: unknown id
     bool reduce(OrderId id, Quantity qty);  // false: unknown id, qty == 0 or qty > remaining
 
+    [[nodiscard]] bool in_range(Price price) const;
     [[nodiscard]] bool contains(OrderId id) const;
     [[nodiscard]] std::size_t size() const;
     [[nodiscard]] std::optional<Price> best_bid() const;
@@ -52,18 +52,34 @@ private:
 
     struct Node {  // one order plus its links to its neighbours in the queue
         Order order;
-        Level* level;
         NodeIndex prev;
         NodeIndex next;
     };
 
-    NodeIndex allocate(const Order& order, Level* level);
-    void release(NodeIndex index);
-    void link_at_back(NodeIndex index);
-    void unlink(NodeIndex index);
+    struct Ladder {  // one side of the book: a level for every possible price
+        std::vector<Level> levels;
+        std::size_t best = 0;    // slot of the best price; only valid if orders > 0
+        std::size_t orders = 0;  // resting orders on this side
+    };
 
-    std::map<Price, Level, std::greater<>> bids_;  // highest price first
-    std::map<Price, Level> asks_;                  // lowest price first
+    [[nodiscard]] std::size_t slot(Price price) const {
+        return static_cast<std::size_t>(price - min_price_);
+    }
+    [[nodiscard]] Ladder& ladder(Side side) { return side == Side::Buy ? bids_ : asks_; }
+    [[nodiscard]] const Ladder& ladder(Side side) const {
+        return side == Side::Buy ? bids_ : asks_;
+    }
+
+    NodeIndex allocate(const Order& order);
+    void release(NodeIndex index);
+    void link_at_back(Level& level, NodeIndex index);
+    void unlink(Level& level, NodeIndex index);
+    static void find_next_best(Ladder& side_ladder, Side side);
+
+    Price min_price_;
+    Price max_price_;
+    Ladder bids_;
+    Ladder asks_;
     std::unordered_map<OrderId, NodeIndex> index_;
     std::vector<Node> pool_;       // every order lives here, side by side
     NodeIndex free_head_ = kNone;  // released slots, chained through Node::next

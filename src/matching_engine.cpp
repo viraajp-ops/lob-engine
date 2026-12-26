@@ -16,6 +16,7 @@ bool crosses(Side taker_side, Price taker_price, Price maker_price) {
 
 bool MatchingEngine::submit(const Order& order, OrderType type, std::vector<Trade>& trades) {
     if (order.qty == 0 || book_.contains(order.id)) return false;
+    if (type == OrderType::Limit && !book_.in_range(order.price)) return false;
 
     const Side opposite = (order.side == Side::Buy) ? Side::Sell : Side::Buy;
     Quantity remaining = order.qty;

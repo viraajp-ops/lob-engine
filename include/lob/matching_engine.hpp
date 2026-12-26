@@ -20,6 +20,10 @@ struct Trade {
 
 class MatchingEngine {
 public:
+    // Limit orders priced outside min_price..max_price are rejected.
+    explicit MatchingEngine(Price min_price = 0, Price max_price = 20'000)
+        : book_(min_price, max_price) {}
+
     // Appends any fills to `trades`. Returns false, changing nothing, if qty is 0
     // or the id is already resting. Market orders ignore order.price.
     bool submit(const Order& order, OrderType type, std::vector<Trade>& trades);

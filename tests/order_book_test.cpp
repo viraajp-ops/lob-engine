@@ -77,4 +77,22 @@ TEST(OrderBook, ReduceKeepsPriorityAndRemovesAtZero) {
     EXPECT_EQ(book.best_order(Side::Buy)->id, 2u);
 }
 
+TEST(OrderBook, FindsNextBestAcrossGapsAndRejectsOutOfRange) {
+    OrderBook book(100, 200);
+    EXPECT_FALSE(book.add({1, Side::Buy, 99, 10}));
+    EXPECT_FALSE(book.add({1, Side::Sell, 201, 10}));
+    EXPECT_TRUE(book.add({1, Side::Buy, 100, 10}));  // both ends of the range are valid
+    EXPECT_TRUE(book.add({2, Side::Buy, 150, 10}));
+    EXPECT_TRUE(book.add({3, Side::Sell, 200, 10}));
+    EXPECT_TRUE(book.add({4, Side::Sell, 160, 10}));
+    book.cancel(2);
+    book.cancel(4);
+    EXPECT_EQ(book.best_bid(), 100);
+    EXPECT_EQ(book.best_ask(), 200);
+    book.cancel(1);
+    book.cancel(3);
+    EXPECT_EQ(book.best_bid(), std::nullopt);
+    EXPECT_EQ(book.best_ask(), std::nullopt);
+}
+
 }  // namespace
