@@ -7,3 +7,6 @@ FetchContent_MakeAvailable(benchmark)
 
 add_executable(lob_bench price_bench.cpp)
 target_link_libraries(lob_bench PRIVATE lob lob_options benchmark::benchmark_main)
+
+add_executable(lob_engine_bench engine_bench.cpp)
+target_link_libraries(lob_engine_bench PRIVATE lob lob_options)
