@@ -26,7 +26,7 @@ bool OrderBook::add(const Order& order) {
 
     level.push_back(order);
     
-    index_[order.id]=std::prev(level.end());
+    index_[order.id] = Location{&level, std::prev(level.end())};
 
     return true;
 }
@@ -49,20 +49,18 @@ bool OrderBook::cancel(OrderId id) {
     const auto found = index_.find(id);
     if (found == index_.end()) return false;
 
-    const Level::iterator it = found->second;  // points at the order in its list
-    const Side side = it->side;                // copy these now: after erase(it),
-    const Price price = it->price;             // reading *it is a use-after-free
+    const auto [level, position] = found->second;
+    const Side side = position->side;  // copy before erasing the order
+    const Price price = position->price;
 
-    if (side == Side::Buy) {
-        const auto level_it = bids_.find(price);
-        level_it->second.erase(it);
-        if(level_it->second.empty()) bids_.erase(level_it);
-    } else {
-        const auto level_it = asks_.find(price);
-        level_it->second.erase(it);
-        if(level_it->second.empty()) asks_.erase(level_it);
+    level->erase(position);                // remove the order from its level
+    if (level->empty()) {                 // is the level now empty?
+        if (side == Side::Buy) {
+            bids_.erase(price);        // the only tree search left
+        } else {
+            asks_.erase(price);
+        }
     }
-
     index_.erase(found);
     return true;
 }
@@ -72,7 +70,7 @@ bool OrderBook::reduce(OrderId id, Quantity qty) {
     const auto found = index_.find(id);
     if (found == index_.end()) return false;
 
-    Order& order = *found->second;  // the real order in the book, not a copy
+    Order& order = *found->second.position;
     if(qty==0 || qty>order.qty) return false;
     else if(qty == order.qty) return cancel(id);
     else order.qty-=qty;

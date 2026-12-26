@@ -45,7 +45,11 @@ private:
     using Level = std::list<Order>;
     std::map<Price, Level, std::greater<>> bids_;  // highest price first
     std::map<Price, Level> asks_;                  // lowest price first
-    std::unordered_map<OrderId, Level::iterator> index_;
+    struct Location {
+        Level* level;              // the price level that holds the order
+        Level::iterator position;  // the order inside that level
+    };
+    std::unordered_map<OrderId, Location> index_;
 };
 
 }  // namespace lob
