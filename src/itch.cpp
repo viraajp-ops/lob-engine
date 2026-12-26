@@ -123,12 +123,13 @@ void BookBuilder::replace(OrderId old_id, OrderId new_id, std::uint64_t price, Q
         ++stats_.failed;
         return;
     }
-    // TODO 1: remove the old order:  remove(old_id);
-    // TODO 2: add the new one:       add(new id, same side, price, qty)
-    (void)new_id;  // delete these four lines
-    (void)price;
-    (void)qty;
-    (void)side;
+    remove(old_id);
+    add(new_id, side, price, qty);
+
+    // (void)new_id;  // delete these four lines
+    // (void)price;
+    // (void)qty;
+    // (void)side;
 }
 
 }  // namespace lob::itch
