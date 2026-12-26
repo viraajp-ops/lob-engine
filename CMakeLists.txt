@@ -36,7 +36,7 @@ if(LOB_NATIVE)
   endif()
 endif()
 
-add_library(lob src/price.cpp src/order_book.cpp src/matching_engine.cpp src/itch.cpp)
+add_library(lob src/price.cpp src/order_book.cpp src/matching_engine.cpp src/itch.cpp src/queue_simulator.cpp)
 target_include_directories(lob PUBLIC include)
 target_link_libraries(lob PRIVATE lob_options)
 
