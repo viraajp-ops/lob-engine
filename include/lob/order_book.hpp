@@ -3,10 +3,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
-#include <list>
 #include <map>
 #include <optional>
 #include <unordered_map>
+#include <vector>
 
 #include "lob/price.hpp"
 
@@ -42,14 +42,31 @@ public:
     [[nodiscard]] std::uint64_t quantity_at(Side side, Price price) const;
 
 private:
-    using Level = std::list<Order>;
+    using NodeIndex = std::uint32_t;
+    static constexpr NodeIndex kNone = 0xFFFF'FFFF;  // plays the role of nullptr
+
+    struct Level {  // one price: a queue of orders, oldest at head
+        NodeIndex head = kNone;
+        NodeIndex tail = kNone;
+    };
+
+    struct Node {  // one order plus its links to its neighbours in the queue
+        Order order;
+        Level* level;
+        NodeIndex prev;
+        NodeIndex next;
+    };
+
+    NodeIndex allocate(const Order& order, Level* level);
+    void release(NodeIndex index);
+    void link_at_back(NodeIndex index);
+    void unlink(NodeIndex index);
+
     std::map<Price, Level, std::greater<>> bids_;  // highest price first
     std::map<Price, Level> asks_;                  // lowest price first
-    struct Location {
-        Level* level;              // the price level that holds the order
-        Level::iterator position;  // the order inside that level
-    };
-    std::unordered_map<OrderId, Location> index_;
+    std::unordered_map<OrderId, NodeIndex> index_;
+    std::vector<Node> pool_;       // every order lives here, side by side
+    NodeIndex free_head_ = kNone;  // released slots, chained through Node::next
 };
 
 }  // namespace lob
