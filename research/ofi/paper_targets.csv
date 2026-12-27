@@ -1,0 +1,15 @@
+quantity,value,scope,source
+r2_ofi,0.65,50 stocks NBBO 10s,2012 p.11
+r2_ofi_slb_nbbo,0.76,SLB NBBO 10s,2012 p.11
+r2_ofi_slb_itch,0.7083,SLB Nasdaq ITCH 10s,2012 p.30
+beta_slb_itch,0.0597,SLB Nasdaq ITCH ticks per 100 shares,2012 p.30
+share_beta_significant,0.98,50 stocks Newey-West,2012 p.11
+share_quadratic_significant,0.17,50 stocks Newey-West,2012 p.11
+r2_trade_imbalance,0.32,50 stocks NBBO 10s,2012 p.12
+r2_no_price_changing_events_low,0.35,unnamed subsample,2012 p.12 fn.9
+r2_no_price_changing_events_high,0.60,unnamed subsample,2012 p.12 fn.9
+lambda_mean,1.05,50 stocks,2012 p.27 Table 4
+c_mean,0.88,50 stocks (WIN=17.21 distorts it),2012 p.27 Table 4
+c_slb,0.56,SLB NBBO,2012 p.13
+r2_gain_level2,0.0622,SLB Nasdaq ITCH,2012 p.30
+r2_after_fill_200ms,0.0293,SLB Nasdaq ITCH after executions,2012 p.15
