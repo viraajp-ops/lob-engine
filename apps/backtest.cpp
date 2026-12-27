@@ -6,51 +6,20 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <span>
 #include <string>
 #include <vector>
 
-#include "lob/backtest.hpp"
-#include "lob/itch.hpp"
+#include "lob/backtest_runner.hpp"
 
 namespace {
 
-using lob::itch::BookBuilder;
-using lob::itch::read_be;
 using namespace lob::sim;
 
 constexpr std::int64_t kMaxInventory = 500;
 
-bool read_file(const char* path, std::vector<std::uint8_t>& bytes) {
-    std::FILE* file = std::fopen(path, "rb");
-    if (file == nullptr) return false;
-    std::vector<std::uint8_t> chunk(1 << 20);
-    std::size_t count = 0;
-    while ((count = std::fread(chunk.data(), 1, chunk.size(), file)) > 0) {
-        bytes.insert(bytes.end(), chunk.data(), chunk.data() + count);
-    }
-    const bool ok = std::ferror(file) == 0;
-    std::fclose(file);
-    return ok;
-}
-
 Result run(const std::vector<std::uint8_t>& bytes, const char* symbol, const Config& config) {
-    BookBuilder builder(symbol);
     JoinBest strategy(config.order_size, kMaxInventory);
-    Backtester backtester(builder.book(), strategy, config);
-    builder.set_listener([&](const MarketEvent& event) { backtester.before_change(event); });
-
-    for (std::size_t at = 0; at + 2 <= bytes.size();) {
-        const std::size_t length = read_be<2>(bytes.data() + at);
-        if (length == 0 || at + 2 + length > bytes.size()) break;
-        const std::span<const std::uint8_t> message(bytes.data() + at + 2, length);
-        builder.on_message(message);
-        if (builder.is_ours(message) && length >= 11) {
-            backtester.after_message(read_be<6>(message.data() + 5));
-        }
-        at += 2 + length;
-    }
-    return backtester.finish();
+    return run_backtest(bytes, symbol, strategy, config);
 }
 
 double dollars(Money money) { return static_cast<double>(money) / 10'000.0; }
@@ -109,11 +78,12 @@ int main(int argc, char** argv) {
     if (argc > 3) config.latency = std::strtoull(argv[3], nullptr, 10) * 1'000;
     if (argc > 4) config.rebate_per_share = std::strtoll(argv[4], nullptr, 10);
 
-    std::vector<std::uint8_t> bytes;
-    if (!read_file(argv[2], bytes)) {
+    const auto file = read_file(argv[2]);
+    if (!file) {
         std::perror(argv[2]);
         return 1;
     }
+    const std::vector<std::uint8_t>& bytes = *file;
     std::printf("%s, latency %llu us, rebate %.4f dollars per share, %u-share orders, limit %lld\n",
                 argv[1], static_cast<unsigned long long>(config.latency / 1'000),
                 dollars(config.rebate_per_share), config.order_size,
