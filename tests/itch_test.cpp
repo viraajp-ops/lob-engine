@@ -113,6 +113,34 @@ TEST_F(Itch, TracksOrdersOutsideThePriceRange) {
     EXPECT_EQ(builder.stats().failed, 0u);
 }
 
+TEST_F(Itch, ListenerSeesEveryChangeBeforeItHappens) {
+    using lob::sim::EventKind;
+    std::vector<lob::sim::MarketEvent> events;
+    std::vector<std::size_t> sizes;
+    builder.set_listener([&](const lob::sim::MarketEvent& e) {
+        events.push_back(e);
+        sizes.push_back(builder.book().size());
+    });
+    send(add(7, 1, 'S', 100, 1'500'000));
+    send(Message('E', 7).number(1, 8).number(30, 4).number(0, 8));
+    send(Message('X', 7).number(1, 8).number(20, 4));
+    send(Message('U', 7).number(1, 8).number(2, 8).number(60, 4).number(1'500'100, 4));
+    ASSERT_EQ(events.size(), 5u);  // the replace is a cancel and an add
+    EXPECT_EQ(events[0].kind, EventKind::Add);
+    EXPECT_EQ(events[1].kind, EventKind::Execute);
+    EXPECT_EQ(events[1].side, Side::Sell);
+    EXPECT_EQ(events[1].price, 15'000);
+    EXPECT_EQ(events[1].qty, 30u);
+    EXPECT_EQ(events[2].kind, EventKind::Cancel);
+    EXPECT_EQ(events[2].qty, 20u);
+    EXPECT_EQ(events[3].kind, EventKind::Cancel);
+    EXPECT_EQ(events[3].qty, 50u);  // everything that was left
+    EXPECT_EQ(events[4].kind, EventKind::Add);
+    EXPECT_EQ(events[4].id, 2u);
+    EXPECT_EQ(events[4].price, 15'001);
+    EXPECT_EQ(sizes, (std::vector<std::size_t>{0, 1, 1, 1, 0}));
+}
+
 TEST_F(Itch, CountsErrors) {
     send(Message('D', 7).number(99, 8));  // unknown order
     EXPECT_EQ(builder.stats().failed, 1u);

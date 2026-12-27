@@ -53,6 +53,7 @@ void BookBuilder::on_message(std::span<const std::uint8_t> message) {
 
     // Every message starts: type (1), locate (2), tracking (2), timestamp (6).
     const OrderId id = read_be<8>(m + 11);
+    time_ = read_be<6>(m + 5);
     switch (m[0]) {
         case 'A':
         case 'F':
@@ -65,10 +66,10 @@ void BookBuilder::on_message(std::span<const std::uint8_t> message) {
         case 'E':
         case 'C':
             stats_.executed_shares += read_shares(m + 19);
-            reduce(id, read_shares(m + 19));
+            reduce(id, read_shares(m + 19), sim::EventKind::Execute);
             break;
         case 'X':
-            reduce(id, read_shares(m + 19));
+            reduce(id, read_shares(m + 19), sim::EventKind::Cancel);
             break;
         case 'D':
             remove(id);
@@ -99,16 +100,26 @@ void BookBuilder::add(OrderId id, Side side, std::uint64_t price, Quantity qty) 
         outside_[id] = side;
         return;
     }
+    if (listener_) listener_({sim::EventKind::Add, time_, id, side, tick, qty});
     record(book_.add({id, side, tick, qty}));
 }
 
-void BookBuilder::reduce(OrderId id, Quantity qty) {
+// Tells the listener that `qty` shares of a resting order are about to go.
+void BookBuilder::notify(sim::EventKind kind, OrderId id, Quantity qty) const {
+    if (!listener_) return;
+    const Order* order = book_.find(id);
+    if (order != nullptr) listener_({kind, time_, id, order->side, order->price, qty});
+}
+
+void BookBuilder::reduce(OrderId id, Quantity qty, sim::EventKind kind) {
     if (outside_.contains(id)) return;
+    notify(kind, id, qty);
     record(book_.reduce(id, qty));
 }
 
 void BookBuilder::remove(OrderId id) {
     if (outside_.erase(id) > 0) return;
+    if (const Order* order = book_.find(id)) notify(sim::EventKind::Cancel, id, order->qty);
     record(book_.cancel(id));
 }
 
