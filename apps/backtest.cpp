@@ -69,6 +69,19 @@ void print(const char* name, const Result& r) {
     if (r.shares_traded > 0) {
         std::printf("  net per share traded: %.4f dollars\n",
                     dollars(r.net_profit()) / static_cast<double>(r.shares_traded));
+        const FillAnalysis& a = r.analysis;
+        std::printf("  trading profit = spread earned %.2f + inventory profit %.2f\n",
+                    dollars(a.spread_earned()), dollars(a.inventory_profit()));
+        std::printf("  cents per share: %.3f at the fill", 100.0 * dollars(a.spread_earned()) /
+                                                               static_cast<double>(r.shares_traded));
+        const char* const names[] = {"10 ms", "100 ms", "1 s", "10 s", "60 s"};
+        for (std::size_t h = 0; h < FillAnalysis::kHorizons.size(); ++h) {
+            const FillAnalysis::Markout& m = a.markout(h);
+            if (m.shares == 0) continue;
+            std::printf(", %.3f after %s",
+                        100.0 * dollars(m.total) / static_cast<double>(m.shares), names[h]);
+        }
+        std::printf("\n");
     }
 }
 

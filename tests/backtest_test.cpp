@@ -108,6 +108,9 @@ TEST_F(BacktestTest, ChargesForClosingInventory) {
     EXPECT_EQ(r.final_inventory, 10);
     EXPECT_EQ(r.profit_at_mid, 10 * kMoneyPerTick);           // worth 101 each
     EXPECT_EQ(r.closing_cost, 10 * kMoneyPerTick + 10 * 30);  // sold at 100, plus the fee
+    EXPECT_EQ(r.analysis.spread_earned() + r.analysis.inventory_profit(),
+              r.profit_at_mid - r.rebates);  // the two parts explain everything
+    EXPECT_EQ(r.analysis.spread_earned(), 10 * kMoneyPerTick);
 }
 
 }  // namespace

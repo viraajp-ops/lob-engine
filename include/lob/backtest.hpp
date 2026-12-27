@@ -5,6 +5,7 @@
 #include <optional>
 #include <vector>
 
+#include "lob/fill_analysis.hpp"
 #include "lob/portfolio.hpp"
 #include "lob/queue_simulator.hpp"
 
@@ -63,6 +64,7 @@ struct Sample {  // taken once a minute, for charts
 struct Result {
     std::vector<Fill> fills;
     std::vector<Sample> samples;
+    FillAnalysis analysis;
     Money profit_at_mid = 0;  // with leftover inventory valued at the midpoint
     Money closing_cost = 0;   // half the spread plus fees to get rid of it
     Money rebates = 0;        // already included in profit_at_mid

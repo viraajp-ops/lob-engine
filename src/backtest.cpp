@@ -26,6 +26,7 @@ void Backtester::before_change(const MarketEvent& event) {
     simulator_.on_event(event, new_fills_);
     for (const Fill& fill : new_fills_) {
         portfolio_.on_fill(fill);
+        result_.analysis.on_fill(fill);
         result_.fills.push_back(fill);
         result_.largest_inventory =
             std::max<std::int64_t>(result_.largest_inventory, std::abs(portfolio_.inventory()));
@@ -43,6 +44,7 @@ void Backtester::after_message(Nanoseconds now) {
     if (!bid || !ask || *bid >= *ask) return;
     last_bid_ = *bid;
     last_ask_ = *ask;
+    result_.analysis.on_quote(now, *bid, *ask, portfolio_.inventory());
 
     if (now >= next_sample_) {
         result_.samples.push_back(
