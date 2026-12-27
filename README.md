@@ -42,6 +42,15 @@ Measured on Apple M3 Pro in an OrbStack Linux VM with GCC 13.3, `-O3 -mcpu=nativ
 Versions were run alternately and each value is the median of 7 runs.
 See [bench/RESULTS.md](bench/RESULTS.md) for the ITCH replay results.
 
+## Market-making study
+
+The order book also drives a backtester that tracks the exact queue position of simulated
+orders. Simple market making lost money on AAPL, INTC and MSFT on both days tested.
+Ignoring the queue turned some of those losses into apparent profits.
+**[Read the report](docs/market-making.md)**
+
+![Effect of queue position](docs/images/queue_position.png)
+
 ## Design trade-offs
 
 - **Profile first.** Sampling showed 37% of baseline time in `cancel`, not in memory
