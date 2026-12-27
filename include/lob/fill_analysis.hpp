@@ -27,12 +27,21 @@ public:
         std::int64_t shares = 0;  // fills too close to the end of the day are left out
     };
 
+    struct KindStats {
+        std::int64_t shares = 0;
+        Money spread_earned = 0;
+        Markout after_one_second;
+    };
+
     void on_fill(const Fill& fill);
     // Call with the best prices after every message. `inventory` is what we hold now.
     void on_quote(Nanoseconds now, Price bid, Price ask, std::int64_t inventory);
 
     [[nodiscard]] Money spread_earned() const { return spread_earned_; }
     [[nodiscard]] Money inventory_profit() const { return inventory_profit_; }
+    [[nodiscard]] const KindStats& by_kind(FillKind kind) const {
+        return kinds_[static_cast<std::size_t>(kind)];
+    }
     [[nodiscard]] const Markout& markout(std::size_t horizon) const { return markouts_[horizon]; }
 
 private:
@@ -48,6 +57,7 @@ private:
     Money inventory_profit_ = 0;
     std::array<std::deque<Fill>, kHorizons.size()> waiting_;  // fills not yet old enough
     std::array<Markout, kHorizons.size()> markouts_;
+    std::array<KindStats, 3> kinds_;  // indexed by FillKind
 };
 
 }  // namespace lob::sim

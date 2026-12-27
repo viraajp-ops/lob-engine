@@ -12,12 +12,20 @@
 
 namespace lob::sim {
 
+// How a fill happened.
+enum class FillKind : std::uint8_t {
+    Queue,    // we reached the front, and trading continued at our price
+    Swept,    // one trade went through our whole price level to a worse price
+    Crossed,  // a new order arrived that reached our price
+};
+
 struct Fill {
     std::uint64_t order;  // our order's number, as returned by place()
     Side side;
     Price price;
     Quantity qty;
     Nanoseconds time;
+    FillKind kind = FillKind::Queue;
 };
 
 // Decides when our simulated orders would have been filled in a recorded market.
@@ -71,7 +79,7 @@ private:
 
     // Fills up to `available` shares of our order and returns how many were filled.
     static Quantity fill(OwnOrder& own, Quantity available, Nanoseconds time,
-                         std::vector<Fill>& fills);
+                         std::vector<Fill>& fills, FillKind kind = FillKind::Queue);
 
     const OrderBook& market_;
     Nanoseconds latency_;

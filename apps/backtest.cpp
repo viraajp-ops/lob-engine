@@ -51,6 +51,17 @@ void print(const char* name, const Result& r) {
                         100.0 * dollars(m.total) / static_cast<double>(m.shares), names[h]);
         }
         std::printf("\n");
+        const char* const kinds[] = {"queue", "swept", "crossed"};
+        for (int k = 0; k < 3; ++k) {
+            const FillAnalysis::KindStats& s = a.by_kind(static_cast<FillKind>(k));
+            if (s.after_one_second.shares == 0) continue;
+            std::printf("    %-8s %5.1f%% of shares: %.3f cents at the fill, %.3f after 1 s\n",
+                        kinds[k],
+                        100.0 * static_cast<double>(s.shares) / static_cast<double>(r.shares_traded),
+                        100.0 * dollars(s.spread_earned) / static_cast<double>(s.shares),
+                        100.0 * dollars(s.after_one_second.total) /
+                            static_cast<double>(s.after_one_second.shares));
+        }
     }
 }
 

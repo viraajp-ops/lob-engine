@@ -80,11 +80,11 @@ bool QueueSimulator::is_ahead_of(const MarketEvent& event, const OwnOrder& own) 
 }
 
 Quantity QueueSimulator::fill(OwnOrder& own, Quantity available, Nanoseconds time,
-                              std::vector<Fill>& fills) {
+                              std::vector<Fill>& fills, FillKind kind) {
     const Quantity qty = std::min(own.remaining, available);
     if (qty == 0) return 0;
     own.remaining -= qty;
-    fills.push_back({own.number, own.side, own.price, qty, time});
+    fills.push_back({own.number, own.side, own.price, qty, time, kind});
     return qty;
 }
 
@@ -96,7 +96,7 @@ void QueueSimulator::on_add(const MarketEvent& event, std::vector<Fill>& fills) 
     for (OwnOrder& own : orders_) {
         if (!own.in_book || own.side == event.side) continue;
         if (better(own.side, event.price, own.price)) continue;  // doesn't reach our price
-        available -= fill(own, available, event.time, fills);
+        available -= fill(own, available, event.time, fills, FillKind::Crossed);
     }
 }
 
@@ -117,7 +117,7 @@ void QueueSimulator::on_execute(const MarketEvent& event, std::vector<Fill>& fil
 
         if (event.price != own.price) {
             // Traded at a worse price than ours, so it would have reached us first.
-            available -= fill(own, available, event.time, fills);
+            available -= fill(own, available, event.time, fills, FillKind::Swept);
         } else {
             if (is_ahead_of(event, own)) {
                 own.ahead -= std::min<std::uint64_t>(own.ahead, event.qty);

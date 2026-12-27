@@ -13,6 +13,7 @@ using lob::Quantity;
 using lob::Side;
 using lob::sim::EventKind;
 using lob::sim::Fill;
+using lob::sim::FillKind;
 using lob::sim::MarketEvent;
 using lob::sim::QueueSimulator;
 
@@ -92,6 +93,7 @@ TEST_F(QueueTest, FillsOnlyAfterEveryoneAheadHasTraded) {
     execute(2, 30);
     ASSERT_EQ(fills.size(), 2u);
     EXPECT_EQ(fills[1].qty, 6u);  // only 6 of our 10 were left
+    EXPECT_EQ(fills[1].kind, FillKind::Queue);
     EXPECT_EQ(sim.open_orders(), 0u);
 }
 
@@ -105,6 +107,7 @@ TEST_F(QueueTest, FillsWhenThePriceTradesThroughUs) {
     ASSERT_EQ(fills.size(), 1u);
     EXPECT_EQ(fills[0].order, ours);
     EXPECT_EQ(fills[0].price, 200);  // we get our own price
+    EXPECT_EQ(fills[0].kind, FillKind::Swept);
     EXPECT_EQ(fills[0].qty, 10u);
 }
 
@@ -157,6 +160,7 @@ TEST_F(QueueTest, IncomingOrderThatReachesOurPriceFillsUs) {
     add(4, Side::Sell, 102, 7);
     ASSERT_EQ(fills.size(), 1u);
     EXPECT_EQ(fills[0].qty, 7u);
+    EXPECT_EQ(fills[0].kind, FillKind::Crossed);
 }
 
 TEST_F(QueueTest, OneTradeIsNotCountedTwice) {
