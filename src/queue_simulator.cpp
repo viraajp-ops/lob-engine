@@ -31,6 +31,11 @@ std::optional<std::uint64_t> QueueSimulator::shares_ahead(std::uint64_t order) c
     return std::nullopt;
 }
 
+bool QueueSimulator::is_open(std::uint64_t order) const {
+    return std::any_of(orders_.begin(), orders_.end(),
+                       [order](const OwnOrder& own) { return own.number == order; });
+}
+
 void QueueSimulator::on_event(const MarketEvent& event, std::vector<Fill>& fills) {
     advance_to(event.time);
     switch (event.kind) {
@@ -60,6 +65,10 @@ bool QueueSimulator::join_queue(OwnOrder& own) {
     //         market_.quantity_at(side, price) gives you that number.
     own.ahead = market_.quantity_at(own.side, own.price);
     own.sequence = next_sequence_++;
+    if (front_of_queue_) {
+        own.ahead = 0;
+        own.sequence = 0;  // earlier than every real order
+    }
     own.in_book = true;
     return true;
 }

@@ -25,8 +25,9 @@ struct Fill {
 class QueueSimulator {
 public:
     // `market` must hold the real book, and must outlive the simulator.
-    QueueSimulator(const OrderBook& market, Nanoseconds latency)
-        : market_(market), latency_(latency) {}
+    // `front_of_queue` pretends that nobody is ever ahead of us, for comparison only.
+    QueueSimulator(const OrderBook& market, Nanoseconds latency, bool front_of_queue = false)
+        : market_(market), latency_(latency), front_of_queue_(front_of_queue) {}
 
     // Sends a post-only order. It reaches the book after `latency`, and is dropped
     // there if it would trade immediately.
@@ -40,6 +41,8 @@ public:
 
     // Shares ahead of our order, or nullopt if it isn't in the book.
     [[nodiscard]] std::optional<std::uint64_t> shares_ahead(std::uint64_t order) const;
+    // True while our order is on its way or resting; false once filled, cancelled or rejected.
+    [[nodiscard]] bool is_open(std::uint64_t order) const;
     [[nodiscard]] std::size_t open_orders() const { return orders_.size(); }
     [[nodiscard]] std::uint64_t rejected() const { return rejected_; }
 
@@ -72,6 +75,7 @@ private:
 
     const OrderBook& market_;
     Nanoseconds latency_;
+    bool front_of_queue_;
     std::vector<OwnOrder> orders_;  // ours, oldest first; there are only ever a few
     std::unordered_map<OrderId, std::uint64_t> arrival_;  // sequence of each real order
     std::uint64_t next_sequence_ = 0;

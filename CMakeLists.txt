@@ -36,7 +36,7 @@ if(LOB_NATIVE)
   endif()
 endif()
 
-add_library(lob src/price.cpp src/order_book.cpp src/matching_engine.cpp src/itch.cpp src/queue_simulator.cpp src/portfolio.cpp)
+add_library(lob src/price.cpp src/order_book.cpp src/matching_engine.cpp src/itch.cpp src/queue_simulator.cpp src/portfolio.cpp src/backtest.cpp)
 target_include_directories(lob PUBLIC include)
 target_link_libraries(lob PRIVATE lob_options)
 
@@ -45,6 +45,9 @@ target_link_libraries(itch_replay PRIVATE lob lob_options)
 
 add_executable(itch_extract apps/itch_extract.cpp)
 target_link_libraries(itch_extract PRIVATE lob lob_options)
+
+add_executable(backtest apps/backtest.cpp)
+target_link_libraries(backtest PRIVATE lob lob_options)
 
 enable_testing()
 add_subdirectory(tests)
