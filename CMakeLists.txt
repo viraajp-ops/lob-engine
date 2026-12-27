@@ -53,6 +53,9 @@ target_link_libraries(backtest PRIVATE lob lob_options)
 add_executable(sweep apps/sweep.cpp)
 target_link_libraries(sweep PRIVATE lob lob_options)
 
+add_executable(study apps/study.cpp)
+target_link_libraries(study PRIVATE lob lob_options)
+
 enable_testing()
 add_subdirectory(tests)
 if(LOB_BUILD_BENCH)
