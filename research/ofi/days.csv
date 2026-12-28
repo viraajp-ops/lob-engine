@@ -1,0 +1,5 @@
+day,file,role
+20191030,10302019.NASDAQ_ITCH50.gz,development
+20191230,12302019.NASDAQ_ITCH50.gz,development
+20251208,S120825-v50.txt.gz,heldout
+20251209,S120925-v50.txt.gz,heldout

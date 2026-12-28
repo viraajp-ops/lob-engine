@@ -3,3 +3,6 @@ add_executable(lob_tests price_test.cpp order_book_test.cpp matching_engine_test
   imbalance_strategy_test.cpp)
 target_link_libraries(lob_tests PRIVATE lob lob_options GTest::gtest_main)
 gtest_discover_tests(lob_tests)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME data_tools COMMAND Python3::Interpreter
+  ${CMAKE_CURRENT_SOURCE_DIR}/data_tools_test.py $<TARGET_FILE:itch_extract> $<TARGET_FILE:itch_check>)

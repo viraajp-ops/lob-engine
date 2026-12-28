@@ -17,8 +17,8 @@ Not read: the published journal text (paywalled). Targets come from 2012.
 
 ## Known differences from the paper
 - Nasdaq book only, not the best quote across all exchanges.
-- 3 large stocks that are not in the paper's sample of 50.
-- 2019 onward instead of April 2010; far fewer days than 21.
+- 7 stocks (stocks.csv): 4 from the paper's 50, picked by hand, and 3 that are not.
+- 4 days (2 in 2019, 2 in 2025) instead of 21 days in April 2010.
 
 ## Days already seen (never held out)
 - 2019-10-30, 2019-12-30 (used in the market-making study)
@@ -30,3 +30,13 @@ Not read: the published journal text (paywalled). Targets come from 2012.
 | R2 without price-changing events | | | | |
 | lambda (depth exponent) | | | | |
 | R2 for the NEXT 10 s | | | | |
+
+## Data split (fixed before downloading the 2025 days)
+- Development: 2019-10-30 and 2019-12-30. All choices are made here.
+- Held out: 2025-12-08 and 2025-12-09. Integrity checks only until Milestone 7.
+- 2025-11-28 was skipped (half day). 2025-12-10 was skipped (Fed decision day).
+- Held-out test A: models frozen on 2019, applied to both 2025 days.
+- Held-out test B: same method refitted on 2025-12-08, tested on 2025-12-09.
+  If A fails and B works, the coefficients moved but the relationship did not.
+- The two 2025 days are neighbours and share market conditions, so this is
+  evidence from one short period, not proof that the result is stable.

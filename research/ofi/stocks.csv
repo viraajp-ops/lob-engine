@@ -1,0 +1,8 @@
+symbol,in_paper,paper_r2,why
+AAPL,no,,already studied in the market-making project
+MSFT,no,,already studied in the market-making project
+INTC,no,,already studied in the market-making project
+SLB,yes,0.76,the paper's own Nasdaq ITCH stock
+BAC,yes,0.79,best fit in the paper
+AMD,yes,0.64,close to the paper's average
+CME,yes,0.35,worst fit in the paper

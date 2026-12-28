@@ -47,6 +47,9 @@ target_link_libraries(itch_replay PRIVATE lob lob_options)
 add_executable(itch_extract apps/itch_extract.cpp)
 target_link_libraries(itch_extract PRIVATE lob lob_options)
 
+add_executable(itch_check apps/itch_check.cpp)
+target_link_libraries(itch_check PRIVATE lob lob_options)
+
 add_executable(backtest apps/backtest.cpp)
 target_link_libraries(backtest PRIVATE lob lob_options)
 
