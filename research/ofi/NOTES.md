@@ -75,3 +75,16 @@ Every one is reported, whatever it shows.
 - D. Depth definition: queue at price changes against the plain average queue.
 - E. Giant imbalances: does the curve survive without the largest 1% and 5% of |OFI|?
 Not tested: 5-minute intervals (two days give too few) and deeper book levels.
+
+## Milestone 4 results (development days)
+- A. Average adjusted R2 is 59% at 1 s and 67 to 72% from 5 s to 120 s.
+- B. In the first half hour, depth is 0.57 and impact 1.71 times each stock's average.
+  Impact at the open is 3.4 times the close (paper: 5).
+- C. Fed afternoon: average R2 67%. Relative to the control day the fit fell for MSFT,
+  AMD and BAC but not for AAPL, SLB or CME. One event, so no causal claim.
+- D. CORRECTION to Milestone 3: "lambda below 1" depends on the depth definition. With
+  the plain average queue lambda is 0.97 to 1.09 for six stocks (CME: 1.94). Possible
+  cause: depth at price changes is measured from few, noisy moments.
+- E. Half hours that flatten: 49%, then 36% and 20% without the largest 1% and 5% of
+  |OFI|. A line is adequate for ordinary imbalances; large ones have less impact.
+  Dropping extremes also makes a curve harder to detect.
