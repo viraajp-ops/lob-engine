@@ -88,3 +88,15 @@ Not tested: 5-minute intervals (two days give too few) and deeper book levels.
 - E. Half hours that flatten: 49%, then 36% and 20% without the largest 1% and 5% of
   |OFI|. A line is adequate for ordinary imbalances; large ones have less impact.
   Dropping extremes also makes a curve harder to detect.
+
+## Milestone 5 experiments (fixed before running, development days only)
+Question: does order flow in one interval predict the price move in the NEXT one?
+- Fit on one development day, test on the other, then swap. No intercept.
+- Main test: 10 s, OFI alone, averaged over the seven stocks. Guess: R2 of 1%.
+- Models: last price move; OFI; queue imbalance at the end of the interval; all three.
+- Baseline: "the price will not move". Out-of-sample R2 is measured against it.
+- Lengths: 1, 5, 10, 30 and 60 s. The next interval is as long as the last one.
+- OFI is divided by the average queue of the PAST 30 minutes only.
+- Inputs are clipped at the training day's 99% level, because Milestone 4 showed
+  that giant imbalances distort a line.
+- Control: forecasts from the other day's inputs should have no skill.
