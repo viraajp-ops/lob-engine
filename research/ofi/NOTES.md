@@ -64,3 +64,14 @@ R2 in percent. "Same price" leaves out updates that moved a best price.
 - slope x depth is 0.36 to 0.40 for six stocks. The simple model says 0.5.
 - CME fits worst, most of all at 09:30.
 - INTC 2019-12-30 10:30: R2 is 9% for a line and 82% for a curve. To investigate.
+- INTC case explained: one 10 s interval had OFI -1452 (typical size 38) and trade
+  imbalance -1469 with no price change. Trades used up a very large visible bid.
+
+## Milestone 4 experiments (list fixed before running, development days only)
+Every one is reported, whatever it shows.
+- A. Interval length: 1, 5, 10, 30, 60 and 120 seconds.
+- B. Time of day: fit, impact and depth for each half hour.
+- C. Fed afternoon: 2019-10-30 from 14:00, against 2019-12-30 as a control.
+- D. Depth definition: queue at price changes against the plain average queue.
+- E. Giant imbalances: does the curve survive without the largest 1% and 5% of |OFI|?
+Not tested: 5-minute intervals (two days give too few) and deeper book levels.
