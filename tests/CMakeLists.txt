@@ -9,3 +9,6 @@ add_test(NAME data_tools COMMAND Python3::Interpreter
 add_executable(ofi_tests ofi_test.cpp)
 target_link_libraries(ofi_tests PRIVATE lob_ofi lob_options GTest::gtest_main)
 gtest_discover_tests(ofi_tests)
+add_executable(signal_tests signal_test_test.cpp)
+target_link_libraries(signal_tests PRIVATE lob_signal lob_options GTest::gtest_main)
+gtest_discover_tests(signal_tests)

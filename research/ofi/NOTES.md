@@ -115,3 +115,15 @@ Question: does order flow in one interval predict the price move in the NEXT one
 2. OFI does not predict the next 10 s: average out-of-sample R2 below 0.5%.
 3. Queue imbalance does: average out-of-sample R2 above 0.5% at 10 s, t above 1.96.
 4. The gain of the strongest 10% of forecasts stays below the half spread.
+
+## Milestone 6 experiments (fixed before running, development days only)
+Question: can the queue-imbalance signal make money after costs?
+- TAKER: when one side holds 90% of the waiting shares, cross the spread in that
+  direction, hold 10 s, cross back. Fee $0.0030 per share each way.
+- PASSIVE: rest 100 shares at the best prices, 500 shares at most, rebate $0.0020.
+  - join_best: always quote. filter_0.5: quote a side only while it holds at least
+    half of the waiting shares (both from the market-making project).
+  - patient: start quoting at 0.5 but leave only below 0.2, to keep our queue place.
+- Latency: 0, 100 microseconds and 10 ms. No threshold is tuned.
+- Main test: patient at 100 microseconds, value per share 10 s after the fill plus the
+  rebate, averaged over the seven stocks. Above zero would mean the signal pays.

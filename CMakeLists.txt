@@ -65,6 +65,12 @@ target_link_libraries(lob_ofi PUBLIC lob PRIVATE lob_options)
 add_executable(ofi_extract apps/ofi_extract.cpp)
 target_link_libraries(ofi_extract PRIVATE lob_ofi lob_options)
 
+add_library(lob_signal src/signal_test.cpp src/signal_rules.cpp)
+target_link_libraries(lob_signal PUBLIC lob PRIVATE lob_options)
+
+add_executable(signal_study apps/signal_study.cpp)
+target_link_libraries(signal_study PRIVATE lob_signal lob_options)
+
 enable_testing()
 add_subdirectory(tests)
 if(LOB_BUILD_BENCH)
