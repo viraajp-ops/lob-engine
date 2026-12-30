@@ -100,3 +100,18 @@ Question: does order flow in one interval predict the price move in the NEXT one
 - Inputs are clipped at the training day's 99% level, because Milestone 4 showed
   that giant imbalances distort a line.
 - Control: forecasts from the other day's inputs should have no skill.
+
+## Milestone 5 results (development days, out of sample)
+- MAIN TEST FAILED. OFI at 10 s: average R2 -0.31% (guess: 1%). Most of the shortfall is
+  CME on 2019-12-30; without CME the average is about zero.
+- OFI at 1 s: 0.21% (t = 6.5). Gone by 5 s.
+- Queue imbalance at 10 s: 1.75% (t = 10.6), from 6.0% for BAC to about zero for AAPL
+  and CME. It was on the list but was not the main test, so it needs confirming.
+- The strongest 10% of forecasts gain less than half the spread for every stock, so
+  crossing the spread to use them would lose money even before fees.
+
+## Claims to confirm on the held-out days (written before opening them)
+1. Same-interval R2 of OFI at 10 s stays high: average above 50%.
+2. OFI does not predict the next 10 s: average out-of-sample R2 below 0.5%.
+3. Queue imbalance does: average out-of-sample R2 above 0.5% at 10 s, t above 1.96.
+4. The gain of the strongest 10% of forecasts stays below the half spread.
