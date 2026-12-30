@@ -59,6 +59,12 @@ target_link_libraries(sweep PRIVATE lob lob_options)
 add_executable(study apps/study.cpp)
 target_link_libraries(study PRIVATE lob lob_options)
 
+add_library(lob_ofi src/ofi.cpp src/ofi_rules.cpp)
+target_link_libraries(lob_ofi PUBLIC lob PRIVATE lob_options)
+
+add_executable(ofi_extract apps/ofi_extract.cpp)
+target_link_libraries(ofi_extract PRIVATE lob_ofi lob_options)
+
 enable_testing()
 add_subdirectory(tests)
 if(LOB_BUILD_BENCH)
