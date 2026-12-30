@@ -142,3 +142,17 @@ Question: can the queue-imbalance signal make money after costs?
 ## More claims for the held-out days (written before opening them)
 5. Patient at 100 us stays below zero after costs, averaged over the seven stocks.
 6. The taker loses on average on every stock.
+
+## Milestone 7 rules (written before opening the held-out days)
+How each claim is judged. Averages are over the seven stocks and both 2025 days.
+1. Main regression at 10 s, one fit per half hour as in Milestone 3: average R2 > 50%.
+2. Test A, OFI at 10 s: average out-of-sample R2 < 0.5%.
+3. Test A, queue imbalance at 10 s: average out-of-sample R2 > 0.5% and t > 1.96.
+4. Test A, "all three" at 10 s, strongest 10% of forecasts: gain < half spread for
+   every stock.
+5. Patient at 100 us: average value after costs < 0.
+6. Taker at 100 us: average value after costs < 0 for every stock.
+Test A (models fitted on both 2019 days, then frozen) decides. Test B (fitted on
+2025-12-08, tested on 2025-12-09) is reported next to it but decides nothing.
+Prices still moved in whole cents: the SEC had postponed the half-cent tick.
+The test runs once. Every claim is reported, whatever it shows.
