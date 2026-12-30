@@ -52,3 +52,15 @@ R2 in percent. "Same price" leaves out updates that moved a best price.
   evidence from one short period, not proof that the result is stable.
 - Fed decision day in development: 2019-10-30 had a 14:00 announcement. Check in
   Milestone 4 whether results depend on that afternoon.
+
+## Milestone 3 results (development days, same 10 seconds)
+- Average R2 over 7 stocks: 70.7% (paper: 65%). Trades only: 36.1% (paper: 32%).
+- Placebo, prices paired with the other day's order flow: R2 below 1% for every stock.
+- The predictions were too low for all seven stocks.
+- Not a straight line here: a curve term is significant in 53% of half hours
+  (paper: 17%), and it nearly always flattens for large imbalances.
+- lambda within a stock is below 1 for MSFT, INTC, SLB and BAC (95% interval).
+  Across all stocks pooled it is 1.07.
+- slope x depth is 0.36 to 0.40 for six stocks. The simple model says 0.5.
+- CME fits worst, most of all at 09:30.
+- INTC 2019-12-30 10:30: R2 is 9% for a line and 82% for a curve. To investigate.

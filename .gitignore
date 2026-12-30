@@ -4,3 +4,4 @@ build/
 *.gz
 perf.data*
 compile_commands.json
+__pycache__/
