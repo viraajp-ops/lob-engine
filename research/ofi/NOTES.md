@@ -127,3 +127,18 @@ Question: can the queue-imbalance signal make money after costs?
 - Latency: 0, 100 microseconds and 10 ms. No threshold is tuned.
 - Main test: patient at 100 microseconds, value per share 10 s after the fill plus the
   rebate, averaged over the seven stocks. Above zero would mean the signal pays.
+
+## Milestone 6 results (development days)
+- Check: join_best and filter_0.5 reproduce the market-making study exactly
+  (AAPL and INTC, 2019-12-30).
+- MAIN TEST FAILED. Patient at 100 us: -0.59 cents per share after costs, negative on
+  14 of 14 stock-days. Always quoting: -0.46. Simple filter: -0.67.
+- Taker: the midpoint moves 0.27 to 0.54 cents our way in 10 s, but the round trip
+  costs at least 1.65 cents. It loses on every stock-day.
+- The simple filter beats always quoting at zero latency (-0.20 against -0.34) but not
+  at 100 us. Possible cause: cancels arrive too late to avoid the worst fills.
+- Filters lose fewer dollars only because they trade less.
+
+## More claims for the held-out days (written before opening them)
+5. Patient at 100 us stays below zero after costs, averaged over the seven stocks.
+6. The taker loses on average on every stock.
