@@ -23,13 +23,23 @@ Not read: the published journal text (paywalled). Targets come from 2012.
 ## Days already seen (never held out)
 - 2019-10-30, 2019-12-30 (used in the market-making study)
 
-## My predictions (TODO: fill in before Milestone 3)
-| Question | AAPL | MSFT | INTC | Why |
+## Predictions (written before Milestone 3)
+First draft suggested by my AI mentor from the paper's numbers and the table of
+spreads and depths, before any regression was run. I changed: nothing yet.
+R2 in percent. "Same price" leaves out updates that moved a best price.
+
+| Stock | R2 now | R2 now, same price | R2 next 10 s | Why |
 |---|---|---|---|---|
-| R2 of dP on OFI, 10 s | | | | |
-| R2 without price-changing events | | | | |
-| lambda (depth exponent) | | | | |
-| R2 for the NEXT 10 s | | | | |
+| AAPL | 55 | 30 | 1 | thin queue, 2-3 cent spread: deeper levels matter more |
+| MSFT | 65 | 40 | 1 | close to the paper's average stock |
+| INTC | 65 | 45 | 1 | 1 cent spread, deep queue |
+| SLB | 70 | 45 | 1 | the paper found 71 on Nasdaq data |
+| BAC | 60 | 45 | 1 | paper found 79, but here the price rarely moves in 10 s |
+| AMD | 65 | 45 | 1 | the paper found 64 |
+| CME | 30 | 15 | 1 | the paper found 35, and Nasdaq shows only part of a thin book |
+
+- Depth exponent lambda, all stocks: 1.0 (simple model; the paper found 1.05)
+- Slope for BAC compared with AAPL: about 55 times smaller (ratio of depths)
 
 ## Data split (fixed before downloading the 2025 days)
 - Development: 2019-10-30 and 2019-12-30. All choices are made here.
@@ -40,3 +50,5 @@ Not read: the published journal text (paywalled). Targets come from 2012.
   If A fails and B works, the coefficients moved but the relationship did not.
 - The two 2025 days are neighbours and share market conditions, so this is
   evidence from one short period, not proof that the result is stable.
+- Fed decision day in development: 2019-10-30 had a 14:00 announcement. Check in
+  Milestone 4 whether results depend on that afternoon.
