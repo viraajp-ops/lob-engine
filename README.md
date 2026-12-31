@@ -42,6 +42,16 @@ Measured on Apple M3 Pro in an OrbStack Linux VM with GCC 13.3, `-O3 -mcpu=nativ
 Versions were run alternately and each value is the median of 7 runs.
 See [bench/RESULTS.md](bench/RESULTS.md) for the ITCH replay results.
 
+## Order-flow study
+
+A replication of Cont, Kukanov and Stoikov (2014) on newer Nasdaq data, built on the same
+order book. Order flow imbalance explained 71% of the variation in 10-second price moves
+in 2019 and 67% on held-out days in 2025, but none of the next move. Queue imbalance does
+predict the next move, but earns less than it costs to trade. The claims were fixed before
+the 2025 data was opened. **[Read the report](docs/order-flow.md)**
+
+![2019 against 2025](docs/images/ofi_heldout.png)
+
 ## Market-making study
 
 The order book also drives a backtester that tracks the exact queue position of simulated

@@ -159,7 +159,7 @@ def plot_depth(fits):
                label="one stock, one half hour")
     for symbol, g in f.groupby("symbol"):
         ax.annotate(symbol, (np.exp(np.log(g.depth).mean()), np.exp(np.log(g.slope).mean())),
-                    xytext=(16, 14), textcoords="offset points", fontsize=9, color=INK,
+                    xytext=(-36, -24) if symbol == "AMD" else (16, 14), textcoords="offset points", fontsize=9, color=INK,
                     fontweight="bold", zorder=3)
     ax.set_xscale("log")
     ax.set_yscale("log")
