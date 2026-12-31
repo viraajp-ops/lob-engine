@@ -1,0 +1,7 @@
+claim,holds,measured,text
+1,YES,67.4,OFI explains the same 10 s: average R2 (%) above 50
+2,YES,-0.01,OFI does not predict the next 10 s: R2 (%) below 0.5
+3,YES,0.73 (t = 7.2),"queue imbalance does: R2 (%) above 0.5, t above 1.96"
+4,YES,closest stock: -0.20 ticks,"strongest forecasts gain less than half the spread, every stock"
+5,YES,-0.59,patient quoting loses after costs (cents per share)
+6,YES,best stock: -1.40,taker loses after costs on every stock (cents per share)
