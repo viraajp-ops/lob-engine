@@ -156,3 +156,16 @@ Test A (models fitted on both 2019 days, then frozen) decides. Test B (fitted on
 2025-12-08, tested on 2025-12-09) is reported next to it but decides nothing.
 Prices still moved in whole cents: the SEC had postponed the half-cent tick.
 The test runs once. Every claim is reported, whatever it shows.
+
+## Milestone 7 results (held-out days, run once on 2026-12-31)
+- ALL SIX CLAIMS HELD: 1) 67.4%  2) -0.01%  3) 0.73%, t = 7.2  4) closest stock -0.20
+  ticks  5) -0.59 cents  6) best stock -1.40 cents.
+- An attempt on 2026-12-30 stopped before printing or saving any result, because the
+  2025-12-08 files were missing. No code or rule changed because of it.
+- The queue signal is weaker than in 2019 (0.73% against 1.75%). Refitting on 2025 data
+  (test B) also gives 0.73%, so stale coefficients are not the reason.
+- MSFT and AMD fit much worse than in 2019 and now have wide spreads; BAC fits better.
+  Seen after opening the data, so this is an idea, not a tested result.
+- DID NOT REPEAT: at 100 us in 2019 the simple filter was worse per share than always
+  quoting. In 2025 it was better on average (-0.53 against -0.63) but on only 6 of 14
+  stock-days. No claim either way.
