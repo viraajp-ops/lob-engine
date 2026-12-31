@@ -61,8 +61,7 @@ bool QueueSimulator::join_queue(OwnOrder& own) {
         ++rejected_;
         return false;
     }
-    // TODO 1: set own.ahead to the real shares already waiting at our side and price.
-    //         market_.quantity_at(side, price) gives you that number.
+    // Everything already waiting at our price is ahead of us.
     own.ahead = market_.quantity_at(own.side, own.price);
     own.sequence = next_sequence_++;
     if (front_of_queue_) {

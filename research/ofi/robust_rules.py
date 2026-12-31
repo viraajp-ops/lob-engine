@@ -1,4 +1,4 @@
-"""The research rules for Milestone 4. This is the only file with TODOs."""
+"""The research rules for the robustness tests."""
 
 # How each column behaves when short intervals are joined into a longer one.
 ADD_UP = ["ofi", "ofi_same_price", "trade_imbalance", "volume", "updates", "queue_sum",

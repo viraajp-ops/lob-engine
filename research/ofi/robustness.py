@@ -1,4 +1,4 @@
-"""Milestone 4: does the same-interval result survive other choices?
+"""Does the same-interval result survive other choices?
 
 Runs experiments A to E from NOTES.md on the development days.
 Run: ~/ofi-venv/bin/python research/ofi/robustness.py

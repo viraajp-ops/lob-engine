@@ -1,4 +1,4 @@
-"""Milestone 5: does order flow in one interval predict the price move in the next?
+"""Does order flow in one interval predict the price move in the next?
 
 Fits on one development day and tests on the other, then swaps.
 Run: ~/ofi-venv/bin/python research/ofi/predict.py

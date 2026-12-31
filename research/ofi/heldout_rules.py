@@ -1,4 +1,4 @@
-"""The research rules for Milestone 7."""
+"""The research rules for the held-out test."""
 
 
 def days_for(test, development, heldout):

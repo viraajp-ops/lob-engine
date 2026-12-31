@@ -1,4 +1,4 @@
-"""Milestone 6: summarises results/ofi/signal_study.csv. Run signal_study.sh first."""
+"""Summarises results/ofi/signal_study.csv. Run signal_study.sh first."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

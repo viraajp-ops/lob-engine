@@ -1,4 +1,4 @@
-"""Tries to break the Milestone 3 results. Run main_regression.py first."""
+"""Tries to break the main regression's results. Run main_regression.py first."""
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm

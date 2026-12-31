@@ -23,7 +23,7 @@ Not read: the published journal text (paywalled). Targets come from 2012.
 ## Days already seen (never held out)
 - 2019-10-30, 2019-12-30 (used in the market-making study)
 
-## Predictions (written before Milestone 3)
+## Predictions (written before the main regression)
 First draft suggested by my AI mentor from the paper's numbers and the table of
 spreads and depths, before any regression was run. I changed: nothing yet.
 R2 in percent. "Same price" leaves out updates that moved a best price.
@@ -43,7 +43,7 @@ R2 in percent. "Same price" leaves out updates that moved a best price.
 
 ## Data split (fixed before downloading the 2025 days)
 - Development: 2019-10-30 and 2019-12-30. All choices are made here.
-- Held out: 2025-12-08 and 2025-12-09. Integrity checks only until Milestone 7.
+- Held out: 2025-12-08 and 2025-12-09. Integrity checks only until the final test.
 - 2025-11-28 was skipped (half day). 2025-12-10 was skipped (Fed decision day).
 - Held-out test A: models frozen on 2019, applied to both 2025 days.
 - Held-out test B: same method refitted on 2025-12-08, tested on 2025-12-09.
@@ -51,9 +51,9 @@ R2 in percent. "Same price" leaves out updates that moved a best price.
 - The two 2025 days are neighbours and share market conditions, so this is
   evidence from one short period, not proof that the result is stable.
 - Fed decision day in development: 2019-10-30 had a 14:00 announcement. Check in
-  Milestone 4 whether results depend on that afternoon.
+  the robustness tests whether results depend on that afternoon.
 
-## Milestone 3 results (development days, same 10 seconds)
+## Main regression: results (development days, same 10 seconds)
 - Average R2 over 7 stocks: 70.7% (paper: 65%). Trades only: 36.1% (paper: 32%).
 - Placebo, prices paired with the other day's order flow: R2 below 1% for every stock.
 - The predictions were too low for all seven stocks.
@@ -67,7 +67,7 @@ R2 in percent. "Same price" leaves out updates that moved a best price.
 - INTC case explained: one 10 s interval had OFI -1452 (typical size 38) and trade
   imbalance -1469 with no price change. Trades used up a very large visible bid.
 
-## Milestone 4 experiments (list fixed before running, development days only)
+## Robustness: experiments (list fixed before running, development days only)
 Every one is reported, whatever it shows.
 - A. Interval length: 1, 5, 10, 30, 60 and 120 seconds.
 - B. Time of day: fit, impact and depth for each half hour.
@@ -76,20 +76,20 @@ Every one is reported, whatever it shows.
 - E. Giant imbalances: does the curve survive without the largest 1% and 5% of |OFI|?
 Not tested: 5-minute intervals (two days give too few) and deeper book levels.
 
-## Milestone 4 results (development days)
+## Robustness: results (development days)
 - A. Average adjusted R2 is 59% at 1 s and 67 to 72% from 5 s to 120 s.
 - B. In the first half hour, depth is 0.57 and impact 1.71 times each stock's average.
   Impact at the open is 3.4 times the close (paper: 5).
 - C. Fed afternoon: average R2 67%. Relative to the control day the fit fell for MSFT,
   AMD and BAC but not for AAPL, SLB or CME. One event, so no causal claim.
-- D. CORRECTION to Milestone 3: "lambda below 1" depends on the depth definition. With
+- D. CORRECTION to the main regression: "lambda below 1" depends on the depth definition. With
   the plain average queue lambda is 0.97 to 1.09 for six stocks (CME: 1.94). Possible
   cause: depth at price changes is measured from few, noisy moments.
 - E. Half hours that flatten: 49%, then 36% and 20% without the largest 1% and 5% of
   |OFI|. A line is adequate for ordinary imbalances; large ones have less impact.
   Dropping extremes also makes a curve harder to detect.
 
-## Milestone 5 experiments (fixed before running, development days only)
+## Prediction: experiments (fixed before running, development days only)
 Question: does order flow in one interval predict the price move in the NEXT one?
 - Fit on one development day, test on the other, then swap. No intercept.
 - Main test: 10 s, OFI alone, averaged over the seven stocks. Guess: R2 of 1%.
@@ -97,11 +97,11 @@ Question: does order flow in one interval predict the price move in the NEXT one
 - Baseline: "the price will not move". Out-of-sample R2 is measured against it.
 - Lengths: 1, 5, 10, 30 and 60 s. The next interval is as long as the last one.
 - OFI is divided by the average queue of the PAST 30 minutes only.
-- Inputs are clipped at the training day's 99% level, because Milestone 4 showed
+- Inputs are clipped at the training day's 99% level, because the robustness tests showed
   that giant imbalances distort a line.
 - Control: forecasts from the other day's inputs should have no skill.
 
-## Milestone 5 results (development days, out of sample)
+## Prediction: results (development days, out of sample)
 - MAIN TEST FAILED. OFI at 10 s: average R2 -0.31% (guess: 1%). Most of the shortfall is
   CME on 2019-12-30; without CME the average is about zero.
 - OFI at 1 s: 0.21% (t = 6.5). Gone by 5 s.
@@ -116,7 +116,7 @@ Question: does order flow in one interval predict the price move in the NEXT one
 3. Queue imbalance does: average out-of-sample R2 above 0.5% at 10 s, t above 1.96.
 4. The gain of the strongest 10% of forecasts stays below the half spread.
 
-## Milestone 6 experiments (fixed before running, development days only)
+## Trading costs: experiments (fixed before running, development days only)
 Question: can the queue-imbalance signal make money after costs?
 - TAKER: when one side holds 90% of the waiting shares, cross the spread in that
   direction, hold 10 s, cross back. Fee $0.0030 per share each way.
@@ -128,7 +128,7 @@ Question: can the queue-imbalance signal make money after costs?
 - Main test: patient at 100 microseconds, value per share 10 s after the fill plus the
   rebate, averaged over the seven stocks. Above zero would mean the signal pays.
 
-## Milestone 6 results (development days)
+## Trading costs: results (development days)
 - Check: join_best and filter_0.5 reproduce the market-making study exactly
   (AAPL and INTC, 2019-12-30).
 - MAIN TEST FAILED. Patient at 100 us: -0.59 cents per share after costs, negative on
@@ -143,9 +143,9 @@ Question: can the queue-imbalance signal make money after costs?
 5. Patient at 100 us stays below zero after costs, averaged over the seven stocks.
 6. The taker loses on average on every stock.
 
-## Milestone 7 rules (written before opening the held-out days)
+## Held-out test: rules (written before opening the held-out days)
 How each claim is judged. Averages are over the seven stocks and both 2025 days.
-1. Main regression at 10 s, one fit per half hour as in Milestone 3: average R2 > 50%.
+1. Main regression at 10 s, one fit per half hour as in 2019: average R2 > 50%.
 2. Test A, OFI at 10 s: average out-of-sample R2 < 0.5%.
 3. Test A, queue imbalance at 10 s: average out-of-sample R2 > 0.5% and t > 1.96.
 4. Test A, "all three" at 10 s, strongest 10% of forecasts: gain < half spread for
@@ -157,7 +157,7 @@ Test A (models fitted on both 2019 days, then frozen) decides. Test B (fitted on
 Prices still moved in whole cents: the SEC had postponed the half-cent tick.
 The test runs once. Every claim is reported, whatever it shows.
 
-## Milestone 7 results (held-out days, run once on 2026-12-31)
+## Held-out test: results (held-out days, run once on 2026-12-31)
 - ALL SIX CLAIMS HELD: 1) 67.4%  2) -0.01%  3) 0.73%, t = 7.2  4) closest stock -0.20
   ticks  5) -0.59 cents  6) best stock -1.40 cents.
 - An attempt on 2026-12-30 stopped before printing or saving any result, because the

@@ -1,8 +1,8 @@
 #include "lob/signal_test.hpp"
 
 namespace lob::sim {
-bool keep_quoting([[maybe_unused]] bool quoting, [[maybe_unused]] double share,
-                  [[maybe_unused]] double enter, [[maybe_unused]] double leave) {
+bool keep_quoting(bool quoting, double share,
+                  double enter, double leave) {
     if(!quoting){
         return share >= enter;
     }
@@ -11,8 +11,8 @@ bool keep_quoting([[maybe_unused]] bool quoting, [[maybe_unused]] double share,
     }
 }
 
-double round_trip([[maybe_unused]] Side side, [[maybe_unused]] const BestPrices& in,
-                  [[maybe_unused]] const BestPrices& out, [[maybe_unused]] double fee) {
+double round_trip(Side side, const BestPrices& in,
+                  const BestPrices& out, double fee) {
     if(side == Side::Buy){
         return static_cast<double>(out.bid) - static_cast<double>(in.ask) - 2.0*fee;
     }

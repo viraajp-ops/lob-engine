@@ -1,4 +1,4 @@
-// Milestone 6: trades the queue-imbalance signal on one stock-day, passively and by
+// Trades the queue-imbalance signal on one stock-day, passively and by
 // crossing the spread. Prints one CSV row per experiment. The list is fixed in NOTES.md.
 // Usage: signal_study DAY SYMBOL FILE
 

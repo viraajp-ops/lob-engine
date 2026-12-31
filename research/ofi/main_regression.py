@@ -1,4 +1,4 @@
-"""Milestone 3: does order flow explain the price move in the SAME 10 seconds?
+"""Does order flow explain the price move in the SAME 10 seconds?
 
 One regression per stock per half hour, as in the paper. Development days only.
 Run: ~/ofi-venv/bin/python research/ofi/main_regression.py

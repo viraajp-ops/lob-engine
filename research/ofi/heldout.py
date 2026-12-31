@@ -1,4 +1,4 @@
-"""Milestone 7: judges the six claims on the held-out days. Run it through heldout.sh.
+"""Judges the six claims on the held-out days. Run it through heldout.sh.
 
 With --rehearse it runs on the development days only and saves nothing.
 """
